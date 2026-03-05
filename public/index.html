@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Navigator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Auth Screen -->
+    <div id="authScreen" class="auth-screen">
+        <h1>Life Navigator</h1>
+        <p>AI x 習慣化で人生の4大悩みを整える</p>
+        <div class="auth-box">
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-mode="login">ログイン</button>
+                <button class="auth-tab" data-mode="register">新規登録</button>
+            </div>
+            <form id="authForm">
+                <input type="text" id="authUser" placeholder="ユーザー名" required>
+                <input type="password" id="authPass" placeholder="パスワード" required>
+                <button type="submit" class="btn btn-primary" id="authSubmitBtn">ログイン</button>
+                <p class="error-msg" id="authError" style="display:none"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- App -->
+    <div id="appScreen" style="display:none">
+        <header>
+            <div class="logo">Life Navigator<small>4 pillars of life</small></div>
+            <div class="header-right">
+                <span id="headerUser"></span>
+                <button class="btn btn-ghost btn-sm" id="logoutBtn">Logout</button>
+            </div>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+            <button class="nav-btn" data-page="dreams">Dreams</button>
+            <button class="nav-btn" data-page="mits">Today's MIT</button>
+            <button class="nav-btn" data-page="review">Night Review</button>
+        </nav>
+
+        <main>
+            <!-- Dashboard -->
+            <div id="page-dashboard" class="page active">
+                <div class="stats-grid" id="dashStats"></div>
+                <h3 class="section-title">Today's MIT</h3>
+                <div id="dashMits"></div>
+                <h3 class="section-title" style="margin-top:1.5rem">Category Balance</h3>
+                <div class="card" id="dashCategories"></div>
+            </div>
+
+            <!-- Dreams -->
+            <div id="page-dreams" class="page">
+                <h3 class="section-title">My Dreams (max 3)</h3>
+                <div class="add-form" id="dreamForm">
+                    <div class="form-row">
+                        <input type="text" id="dreamTitle" placeholder="Dream title">
+                        <select id="dreamCategory">
+                            <option value="relationship">Human Relations</option>
+                            <option value="money">Money</option>
+                            <option value="work">Work</option>
+                            <option value="health">Health</option>
+                        </select>
+                    </div>
+                    <input type="text" id="dreamDesc" placeholder="Description (optional)" style="margin-bottom:0.5rem">
+                    <div class="form-row">
+                        <input type="date" id="dreamDate" placeholder="Target date">
+                        <button class="btn btn-primary" id="addDreamBtn">Add Dream</button>
+                    </div>
+                </div>
+                <div id="dreamsList"></div>
+            </div>
+
+            <!-- MITs -->
+            <div id="page-mits" class="page">
+                <h3 class="section-title">Today's Most Important Tasks (max 3)</h3>
+                <div class="add-form">
+                    <div class="form-row">
+                        <input type="text" id="mitTask" placeholder="What's most important today?">
+                        <select id="mitCategory">
+                            <option value="relationship">Human Relations</option>
+                            <option value="money">Money</option>
+                            <option value="work">Work</option>
+                            <option value="health">Health</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="addMitBtn" style="margin-top:0.5rem">Add MIT</button>
+                </div>
+                <div id="mitsList" style="margin-top:1rem"></div>
+                <h3 class="section-title" style="margin-top:2rem">Last 7 Days</h3>
+                <div id="mitsHistory"></div>
+            </div>
+
+            <!-- Night Review -->
+            <div id="page-review" class="page">
+                <h3 class="section-title">Tonight's Reflection</h3>
+                <div class="card">
+                    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1rem">How was today? Rate 1-5</p>
+                    <div class="score-row" id="scoreRow">
+                        <button class="score-btn" data-score="1">1</button>
+                        <button class="score-btn" data-score="2">2</button>
+                        <button class="score-btn" data-score="3">3</button>
+                        <button class="score-btn" data-score="4">4</button>
+                        <button class="score-btn" data-score="5">5</button>
+                    </div>
+                    <textarea id="reviewGood" placeholder="Today's best moment"></textarea>
+                    <textarea id="reviewLearned" placeholder="What I learned" style="margin-top:0.5rem"></textarea>
+                    <textarea id="reviewTomorrow" placeholder="Tomorrow's focus" style="margin-top:0.5rem"></textarea>
+                    <button class="btn btn-primary" id="saveReviewBtn" style="margin-top:1rem;width:100%">Save Review</button>
+                    <p id="reviewStatus" style="text-align:center;margin-top:0.5rem;font-size:0.85rem;color:var(--primary-light);display:none"></p>
+                </div>
+                <h3 class="section-title" style="margin-top:2rem">Past Reviews</h3>
+                <div id="reviewHistory"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
